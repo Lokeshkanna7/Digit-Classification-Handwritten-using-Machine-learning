@@ -2,6 +2,17 @@
 
 An academic exploration of neural network architectures, including shallow networks and convolutional classifiers.
 
+## Inspect an error before comparing architectures
+
+The separate face experiment in `facennScript.py` fails Python parsing at line 33. Its incomplete function body blocks that script. The digit scripts parse independently.
+
+Start with `nnScript.py` and the supplied MATLAB file. The script sets its regularization value to zero. The CNN uses torchvision MNIST and can download data separately. Compare the split identifiers before interpreting a difference in accuracy.
+
+```bash
+python -m pip install numpy scipy matplotlib torch torchvision scikit-learn
+python nnScript.py
+```
+
 ## Architecture
 
 ```mermaid
@@ -42,4 +53,4 @@ python cnnScript.py
 
 The shallow model reports training, validation and test accuracy; the CNN provides test accuracy, average loss and confusion-matrix visualization. Earlier README metrics are historical reported values, not independently reproduced in this review. Face-classification data availability and exact experimental results require further verification. Training was not executed.
 
-**Author:** [Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7)
+[Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7) · [LinkedIn](https://www.linkedin.com/in/lokeshkannarajaram/) · [Portfolio](https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/)
