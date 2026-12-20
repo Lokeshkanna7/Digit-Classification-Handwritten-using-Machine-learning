@@ -1,85 +1,56 @@
-# 🧠 Neural Network Architectures: Comparing Single-Layer and Deep MLPs
+# Neural Network Classification — MNIST and CelebA
 
-This project explores how neural network depth and architecture impact classification performance on two widely-used datasets: **CelebA** and **MNIST**. We compare a **shallow neural network** (one hidden layer) with a **deep neural network (DNN)** comprising multiple hidden layers, using both traditional and modern deep learning techniques.
+An academic exploration of neural network architectures, including shallow networks and convolutional classifiers.
 
----
+## Inspect an error before comparing architectures
 
-## 🚀 Project Objectives
+The separate face experiment in `facennScript.py` fails Python parsing at line 33. Its incomplete function body blocks that script. The digit scripts parse independently.
 
-- Evaluate the impact of depth on model accuracy and training time.
-- Compare traditional optimization (Conjugate Gradient) vs. modern optimizers (Adam).
-- Examine regularization, hidden units, and layer counts on performance.
-- Build modular, extensible neural network pipelines for both datasets.
+Start with `nnScript.py` and the supplied MATLAB file. The script sets its regularization value to zero. The CNN uses torchvision MNIST and can download data separately. Compare the split identifiers before interpreting a difference in accuracy.
 
----
-
-## 📁 Repository Contents
-
-```
-├── face_nn.py               # Single-layer neural net logic for CelebA
-├── dnn.py                   # Deep neural net logic for CelebA (PyTorch)
-├── nn_script.py             # Single-layer neural net for MNIST
-├── ML - PROJECT 1.ipynb     # Unified notebook for training, evaluation, plots
-├── face_all.pickle          # Preprocessed CelebA dataset
-├── mnist_all.mat            # MNIST dataset in .mat format
-├── *.pkl                    # Serialized model results and parameters
-├── *.png                    # Visual outputs (accuracy/loss graphs)
-└── README.md
+```bash
+python -m pip install numpy scipy matplotlib torch torchvision scikit-learn
+python nnScript.py
 ```
 
----
+## Architecture
 
-## 📊 Datasets Used
+```mermaid
+flowchart TD
+ A[MNIST MAT dataset] --> B[NumPy preprocessing]
+ B --> C[Shallow neural network]
+ C --> D[SciPy optimization]
+ D --> E[Train validation test accuracy]
+ F[Torchvision MNIST] --> G[DataLoader]
+ G --> H[Two convolutional layers]
+ H --> I[Fully connected classifier]
+ I --> J[Cross entropy and Adam]
+ J --> K[Test accuracy and confusion matrix]
+```
 
-- **CelebA (Binary Classification)**  
-  Task: Predict whether the person is wearing glasses  
-  Features: Pre-extracted facial features from CelebA dataset
+## Implementation
 
-- **MNIST (Multi-Class Classification)**  
-  Task: Digit classification (0–9)  
-  Format: Loaded from `.mat` file (MATLAB format)
+| Script | Scope |
+| --- | --- |
+| nnScript.py | NumPy and SciPy shallow neural network, sigmoid, objective function and prediction |
+| cnnScript.py | PyTorch MNIST CNN, training loop and test evaluation |
+| deepnnScript.py | Additional deep network experiment |
+| facennScript.py | Additional face classification experiment |
+| mnist_all.mat | Local MNIST data |
 
----
+The CNN script uses batch sizes 64 for training and 256 for testing. It contains two convolutional and two fully connected layers and uses Adam with cross-entropy loss.
 
-## 🧪 Model Architectures
+## Setup
 
-### 1️⃣ Single-Layer Neural Network
-- Implemented from scratch using **NumPy & SciPy**
-- Optimized with **Conjugate Gradient Descent**
-- Tuned for:
-  - Number of hidden units
-  - L2 Regularization strength (λ)
+Use Python with NumPy, SciPy, PyTorch, torchvision, matplotlib and scikit-learn. Run from the repository root so relative dataset paths resolve. Inspect the additional face-classification scripts for dataset requirements before running them.
 
-### 🔁 Deep Neural Network (DNN)
-- Implemented using **PyTorch**
-- Configurable architecture: 4, 12, or 20 layers
-- Components:
-  - **ReLU** activation
-  - **Batch Normalization**
-  - **Dropout**
-- Optimized with **Adam Optimizer**
-- Tuned for:
-  - Number of layers
-  - Learning rate
+```bash
+python nnScript.py
+python cnnScript.py
+```
 
----
+## Evaluation and limitations
 
-## 📈 Results Summary
+The shallow model reports training, validation and test accuracy; the CNN provides test accuracy, average loss and confusion-matrix visualization. Earlier README metrics are historical reported values, not independently reproduced in this review. Face-classification data availability and exact experimental results require further verification. Training was not executed.
 
-| Model      | Dataset | Best Accuracy | Training Time | Optimal Settings               |
-|------------|---------|---------------|----------------|---------------------------------|
-| face_nn    | CelebA  | 85.29%        | 44.06 sec      | 1 hidden unit, λ = 12          |
-| dnn        | CelebA  | 86.41%        | 82.74 sec      | 12 layers, LR = 0.01           |
-| nn_script  | MNIST   | 93.57%        | 69.94 sec      | 20 hidden units, λ = 1         |
-
----
-
-## 📊 Visualizations (Included in Notebook)
-
-- Accuracy vs. Regularization (λ)
-- Accuracy vs. Hidden Units
-- Accuracy vs. Number of Layers (DNN)
-- Training Time vs. Layer Depth (DNN)
-- Sample predictions and error analysis
-
----
+[Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7) · [LinkedIn](https://www.linkedin.com/in/lokeshkannarajaram/) · [Portfolio](https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/)
